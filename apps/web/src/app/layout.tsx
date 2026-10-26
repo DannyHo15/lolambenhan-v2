@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
@@ -41,6 +42,15 @@ export default function RootLayout({
         <ThemeProvider>
           <div className="relative z-[1]">{children}</div>
         </ThemeProvider>
+        {/* AIHub chat widget (pilot). */}
+        <Script id="aihub-widget-queue" strategy="afterInteractive">
+          {`window.AIHub=window.AIHub||function(){(AIHub.q=AIHub.q||[]).push(arguments)};`}
+        </Script>
+        <Script
+          src="https://api-aihub.danny.io.vn/v1/loader.js"
+          data-bot="pk_live_GctaY8UgM0HeOwSc8PH0bBEbShOmO3nkqnuo17NuT-c"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
